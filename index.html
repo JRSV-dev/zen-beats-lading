@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>zen — Beat Catalog &amp; Licensing</title>
+  <meta name="description" content="Official beat catalog produced by zen. Preview instrumentals, compare USD licenses, and generate your license agreement instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <div class="brand-text">
+          <strong id="nav-producer-name">zen</strong>
+          <small>BEAT ARCHIVE</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#catalogo">Catalog</a>
+        <a href="#licencas">Licenses &amp; Pricing</a>
+        <a href="#contrato">Agreement</a>
+        <a href="#como-funciona">Payment &amp; FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="currency-tag">USD ($)</span>
+        <a href="#contrato" class="btn btn-outline btn-sm hide-mobile">Agreement</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">OFFICIAL CATALOG • PROD. BY ZEN</span>
+          <h1>Beats built to <span class="accent-word">cut through</span>.</h1>
+          <p id="hero-bio" class="hero-subtitle">
+            Original instrumentals produced by zen. Preview tracks directly in the catalog, pick your USD license, and generate your agreement on the spot.
+          </p>
+          <div class="hero-ctas">
+            <a href="#catalogo" class="btn btn-primary">Explore Catalog →</a>
+            <a href="#licencas" class="btn btn-secondary">Licenses &amp; Pricing</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong id="stat-total-beats">10</strong>
+              <span>Beats in Archive</span>
+            </div>
+            <div class="stat">
+              <strong>Starting at <span class="dynamic-min-price">$29.99</span></strong>
+              <span>Basic MP3 License</span>
+            </div>
+            <div class="stat">
+              <strong>70% / 30%</strong>
+              <span>Publishing Split</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURED / MONITOR -->
+        <aside class="hero-featured-card" aria-label="Now playing monitor">
+          <div class="featured-header">
+            <span class="featured-tag">NOW PLAYING / MONITOR</span>
+            <span class="featured-bpm" id="featured-bpm">157 BPM • Em</span>
+          </div>
+          <div class="featured-cover" id="featured-cover">
+            <div id="yt-player-wrapper" class="yt-player-wrapper hidden">
+              <div id="yt-player-frame"></div>
+            </div>
+            <video id="beat-video-player" class="featured-video hidden" playsinline preload="metadata"></video>
+            <button type="button" class="featured-play-btn" id="featured-play-btn" aria-label="Play featured beat">
+              <span class="play-icon">▶</span>
+            </button>
+          </div>
+          <div class="featured-info">
+            <div>
+              <h2 id="featured-title">FREAK</h2>
+              <p id="featured-mood">Trap • Dark / Energetic</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="featured-license-btn">
+              License
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BEAT CATALOG -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">PORTFOLIO</span>
+            <h2>Beat Catalog</h2>
+          </div>
+          <p class="section-desc">Preview beats directly in your browser, filter by genre or BPM, and license with instant delivery.</p>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="catalog-controls">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">/</span>
+            <input type="search" id="search-input" placeholder="Search beat by title, genre, mood, or tag..." />
+          </div>
+
+          <div class="filter-selects">
+            <select id="bpm-filter" aria-label="Filter by BPM">
+              <option value="all">All BPMs</option>
+              <option value="slow">Slow (up to 100 BPM)</option>
+              <option value="mid">Mid (101 – 135 BPM)</option>
+              <option value="fast">Fast (136+ BPM)</option>
+            </select>
+
+            <select id="sort-select" aria-label="Sort beats">
+              <option value="featured">Featured first</option>
+              <option value="bpm-asc">Lowest BPM</option>
+              <option value="bpm-desc">Highest BPM</option>
+              <option value="name">Alphabetical</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="genre-chips" id="genre-chips" role="group" aria-label="Filter by genre">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- BEATS LIST -->
+        <div class="beats-table-wrapper">
+          <div class="beats-list-header">
+            <span>Beat</span>
+            <span>Genre</span>
+            <span>BPM / Key</span>
+            <span>Duration</span>
+            <span class="text-right">Actions</span>
+          </div>
+          <div id="beats-list" class="beats-list">
+            <!-- Populated via JS -->
+          </div>
+          <div id="empty-state" class="empty-state hidden">
+            <p>No beats match these filters.</p>
+            <button type="button" id="reset-filters-btn" class="btn btn-outline btn-sm">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LICENSES & PRICING -->
+    <section id="licencas" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">OFFICIAL RATES</span>
+            <h2>Licenses &amp; Pricing (USD)</h2>
+          </div>
+          <p class="section-desc">International checkout via PayPal or Wise with instant delivery of untagged files + signed agreement.</p>
+        </div>
+
+        <!-- LICENSE CARDS -->
+        <div class="licenses-grid" id="licenses-grid">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- COMPARISON TABLE -->
+        <div class="comparison-card">
+          <h3>Full License Comparison</h3>
+          <div class="table-responsive">
+            <table class="license-table">
+              <thead>
+                <tr>
+                  <th>License Tier</th>
+                  <th>What You Receive</th>
+                  <th>Usage Limits (Non-Exclusive)</th>
+                  <th>Price (PayPal / Wise)</th>
+                </tr>
+              </thead>
+              <tbody id="license-table-body">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LICENSE AGREEMENT BUILDER -->
+    <section id="contrato" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">LEGAL TERMS</span>
+            <h2>Beat License Agreement</h2>
+          </div>
+          <p class="section-desc">Fill in the fields on the left to preview your customized agreement in real time, copy the text, or save as PDF.</p>
+        </div>
+
+        <div class="contract-layout">
+          <!-- AGREEMENT CONTROLS -->
+          <aside class="contract-builder no-print">
+            <h3>Customize Agreement</h3>
+
+            <div class="form-group">
+              <label for="contract-artist-input">Artist (Licensee)</label>
+              <input type="text" id="contract-artist-input" placeholder="e.g. Artist Name / Full Legal Name" />
+            </div>
+
+            <div class="form-group">
+              <label for="contract-beat-select">Licensed Beat</label>
+              <select id="contract-beat-select"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="contract-license-select">License Tier</label>
+              <select id="contract-license-select"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="contract-date-input">Date</label>
+              <input type="date" id="contract-date-input" />
+            </div>
+
+            <div class="contract-actions">
+              <button type="button" id="copy-contract-btn" class="btn btn-primary full-width">
+                Copy Agreement Text
+              </button>
+              <button type="button" id="print-contract-btn" class="btn btn-secondary full-width">
+                Print / Save as PDF
+              </button>
+              <button type="button" id="whatsapp-contract-btn" class="btn btn-outline full-width">
+                Send Order via WhatsApp
+              </button>
+            </div>
+            <p class="contract-note">
+              Note: <strong>Exclusive</strong> rights use a separate buyout agreement negotiated directly upon inquiry.
+            </p>
+          </aside>
+
+          <!-- AGREEMENT DOCUMENT -->
+          <article class="contract-document" id="contract-document" aria-label="Non-Exclusive Instrumental License Agreement">
+            <!-- Populated via JS -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS & FAQ -->
+    <section id="como-funciona" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">TRANSPARENCY</span>
+            <h2>How It Works &amp; FAQ</h2>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pick a Beat</h3>
+            <p>Browse the archive, filter by BPM or genre, and preview tracks directly in the player.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Choose Your License</h3>
+            <p>Select Basic (MP3), Standard (WAV), Trackout (Stems), or inquire for Exclusive rights.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Pay in USD</h3>
+            <p>Complete your payment securely via PayPal or Wise for the exact tier amount.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Files + Agreement</h3>
+            <p>Receive your untagged high-quality audio files along with the signed license agreement.</p>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Can I register my song with YouTube Content ID?</summary>
+            <p>No. Under non-exclusive licenses, registering the track in Content ID or automated claiming systems is strictly prohibited because it interferes with other non-exclusive licensees.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does publishing / royalty splitting work?</summary>
+            <p>On the new song (lyrics + instrumental), publishing/composition rights are split 70% to the Artist (and any co-writers of the lyrics) and 30% to the Producer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if my song exceeds the stream limit?</summary>
+            <p>Once you reach your tier's stream cap (50,000 for Basic or 250,000 for Standard), simply purchase a license upgrade or exclusive rights.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How should I credit the producer?</summary>
+            <p>On all digital releases (Spotify, Apple Music, YouTube, etc.) and promotional materials, please credit as: <code>(Prod. zen)</code>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-producer-name">zen</strong>
+        <p id="footer-tagline">beats, instrumentals &amp; licensing</p>
+      </div>
+      <div class="footer-links" id="footer-social-links">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- FIXED BOTTOM PLAYER -->
+  <div class="player-bar hidden" id="audio-player-bar" role="region" aria-label="Audio player">
+    <div class="container player-inner">
+      <div class="player-track">
+        <div class="player-cover" id="player-cover">Z</div>
+        <div class="player-meta">
+          <strong id="player-title">Select a beat</strong>
+          <small id="player-subtitle">0 BPM • Demo</small>
+        </div>
+      </div>
+
+      <div class="player-controls-center">
+        <div class="player-buttons">
+          <button type="button" class="icon-btn" id="prev-btn" aria-label="Previous beat">⏮</button>
+          <button type="button" class="play-pause-btn" id="main-play-btn" aria-label="Play or pause">▶</button>
+          <button type="button" class="icon-btn" id="next-btn" aria-label="Next beat">⏭</button>
+        </div>
+        <div class="player-progress-row">
+          <span id="current-time">0:00</span>
+          <input type="range" id="progress-slider" min="0" max="100" value="0" aria-label="Playback progress" />
+          <span id="total-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-actions-right">
+        <div class="volume-control hide-mobile">
+          <span class="vol-label" aria-hidden="true">VOL</span>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8" aria-label="Volume" />
+        </div>
+        <button type="button" class="btn btn-outline btn-sm hide-mobile" id="player-video-btn" title="Jump to video">View Video</button>
+        <button type="button" class="btn btn-primary btn-sm" id="player-license-btn">License</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT / LICENSE MODAL -->
+  <div class="modal-backdrop hidden" id="license-modal" role="dialog" aria-modal="true" aria-labelledby="modal-beat-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">LICENSE INSTRUMENTAL</span>
+          <h3 id="modal-beat-title">FREAK</h3>
+          <p id="modal-beat-meta" class="modal-subtitle">Trap • 157 BPM • Em</p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-label">1. Select a license tier:</p>
+        <div class="modal-license-options" id="modal-license-options">
+          <!-- Populated via JS -->
+        </div>
+
+        <div class="modal-form">
+          <div class="form-group">
+            <label for="modal-artist-name">Your Artist / Full Legal Name (for the agreement)</label>
+            <input type="text" id="modal-artist-name" placeholder="e.g. Artist Name" />
+          </div>
+        </div>
+
+        <div class="modal-payment-box" id="modal-payment-box">
+          <!-- PayPal / Wise details populated via JS -->
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="modal-accept-terms" checked />
+          <span>I have read and agree to the <a href="#contrato" id="modal-view-contract-link">License Agreement</a> terms.</span>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="modal-fill-contract-btn">Preview Agreement</button>
+        <button type="button" class="btn btn-primary" id="modal-whatsapp-btn">Checkout via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="beats-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

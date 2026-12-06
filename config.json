@@ -1,0 +1,113 @@
+{
+  "producer": {
+    "artistName": "zen",
+    "fullName": "zen",
+    "tagline": "beats, instrumentals & licensing",
+    "bio": "Original instrumentals produced by zen. Preview tracks directly in the catalog, pick your USD license, and generate your agreement on the spot.",
+    "whatsappNumber": "5511999999999",
+    "email": "contact@zenbeats.com",
+    "paypalLink": "https://paypal.me/zenbeats",
+    "wiseTag": "https://wise.com/pay/me/zenbeats",
+    "instagram": "https://instagram.com/zenbeats",
+    "youtube": "https://www.youtube.com/@ZenOnTheBeat1",
+    "spotify": "https://open.spotify.com/"
+  },
+  "youtubeSync": {
+    "enabled": true,
+    "channelUrl": "https://www.youtube.com/@ZenOnTheBeat1",
+    "channelHandle": "@ZenOnTheBeat1",
+    "channelId": "UCld-VE_hY4ZzUnjjDCESn_g",
+    "apiKey": "",
+    "maxResults": 25
+  },
+  "licenses": [
+    {
+      "id": "basica",
+      "number": "1",
+      "name": "Basic (MP3)",
+      "contractTitle": "Basic MP3 License",
+      "badge": "",
+      "popular": false,
+      "files": "Untagged MP3 file (320kbps)",
+      "limitsSummary": "Up to 50,000 streams + 1 music video",
+      "streamsLimit": "50,000",
+      "videosLimit": "1",
+      "priceUSD": 29.99,
+      "priceUSDText": "$29.99",
+      "isExclusive": false,
+      "features": [
+        "Untagged MP3 file (320kbps)",
+        "Up to 50,000 audio streams",
+        "Up to 1 monetized YouTube music video",
+        "Distribution on streaming platforms & live shows",
+        "Non-exclusive license agreement included"
+      ]
+    },
+    {
+      "id": "padrao",
+      "number": "2",
+      "name": "Standard (WAV)",
+      "contractTitle": "Standard WAV License",
+      "badge": "Best Seller",
+      "popular": true,
+      "files": "High-quality WAV + untagged MP3",
+      "limitsSummary": "Up to 250,000 streams + YouTube monetization",
+      "streamsLimit": "250,000",
+      "videosLimit": "2",
+      "priceUSD": 49.99,
+      "priceUSDText": "$49.99",
+      "isExclusive": false,
+      "features": [
+        "WAV (24-bit) + untagged MP3 files",
+        "Up to 250,000 audio streams",
+        "Up to 2 music videos + YouTube monetization",
+        "Studio-ready quality for mixing & mastering",
+        "Non-exclusive license agreement included"
+      ]
+    },
+    {
+      "id": "trackout",
+      "number": "3",
+      "name": "Trackout (Stems)",
+      "contractTitle": "Trackout (Stems) License",
+      "badge": "",
+      "popular": false,
+      "files": "Separated WAV stems (for mixing) + WAV + MP3",
+      "limitsSummary": "Unlimited streams + live shows & radio",
+      "streamsLimit": "Unlimited",
+      "videosLimit": "Unlimited",
+      "priceUSD": 99.99,
+      "priceUSDText": "$99.99",
+      "isExclusive": false,
+      "features": [
+        "Separated WAV stems + WAV + MP3",
+        "Unlimited audio streams",
+        "Unlimited YouTube music videos",
+        "Cleared for live shows, TV & radio",
+        "Non-exclusive license agreement included"
+      ]
+    },
+    {
+      "id": "exclusiva",
+      "number": "4",
+      "name": "Exclusive",
+      "contractTitle": "Exclusive Rights",
+      "badge": "Optional",
+      "popular": false,
+      "files": "All files (Stems + WAV + MP3) + exclusive rights",
+      "limitsSummary": "Unlimited use. Beat is removed from store",
+      "streamsLimit": "Unlimited",
+      "videosLimit": "Unlimited",
+      "priceUSD": 300,
+      "priceUSDText": "Starting at $300",
+      "isExclusive": true,
+      "features": [
+        "All files included (Stems + WAV + MP3)",
+        "Unlimited commercial use & streams",
+        "Beat immediately removed from catalog",
+        "Direct negotiation for exclusive contract",
+        "Priority support & custom edits"
+      ]
+    }
+  ]
+}
